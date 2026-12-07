@@ -2,6 +2,7 @@
   "use strict";
 
   const STORAGE_KEY = "draw-steel-negotiation-ledger-v1";
+  const THEME_STORAGE_KEY = "draw-steel-negotiation-theme";
 
   const CONCEPTS = [
     { id: "benevolence", name: "Benevolence", hint: "Sharing or helping people they care about" },
@@ -1886,7 +1887,47 @@
     }
   });
 
-  // Initial render & scan presets/index.json
+  // Theme toggle — always flips to the opposite scheme, returning to auto
+  // (no root class) whenever that matches the OS preference.
+  function getOsTheme() {
+    return typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  }
+
+  function getStoredTheme() {
+    try {
+      const t = localStorage.getItem(THEME_STORAGE_KEY);
+      if (t === "light" || t === "dark") return t;
+    } catch (err) {}
+    return "auto";
+  }
+
+  function applyTheme(mode) {
+    const clean = mode === "light" || mode === "dark" ? mode : "auto";
+    if (document.documentElement) {
+      document.documentElement.classList.remove("theme-light", "theme-dark");
+      if (clean !== "auto") {
+        document.documentElement.classList.add(`theme-${clean}`);
+      }
+    }
+    try {
+      if (clean === "auto") localStorage.removeItem(THEME_STORAGE_KEY);
+      else localStorage.setItem(THEME_STORAGE_KEY, clean);
+    } catch (err) {}
+  }
+
+  document.getElementById("btn-theme-toggle")?.addEventListener("click", () => {
+    const osTheme = getOsTheme();
+    const stored = getStoredTheme();
+    const current = stored === "auto" ? osTheme : stored;
+    const target = current === "dark" ? "light" : "dark";
+    applyTheme(target === osTheme ? "auto" : target);
+  });
+
+  // Initial theme, render & scan presets/index.json
+  applyTheme(getStoredTheme());
   render();
   loadPresetsFromDirectory(false);
 })();

@@ -5,42 +5,82 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light dark;
+
   /* Surfaces */
-  --bg-desk: hsl(34, 22%, 88%);
-  --bg-paper: hsl(40, 36%, 95%);
-  --bg-vellum: hsl(42, 42%, 98%);
-  --bg-recessed: hsl(36, 26%, 90%);
-  --bg-rail: hsl(34, 24%, 92%);
+  --bg-desk: light-dark(hsl(34, 22%, 88%), hsl(26, 14%, 8%));
+  --bg-paper: light-dark(hsl(40, 36%, 95%), hsl(26, 12%, 12%));
+  --bg-vellum: light-dark(hsl(42, 42%, 98%), hsl(26, 11%, 16%));
+  --bg-recessed: light-dark(hsl(36, 26%, 90%), hsl(26, 11%, 21%));
+  --bg-rail: light-dark(hsl(34, 24%, 92%), hsl(26, 13%, 10%));
+  --bg-hover: light-dark(hsl(40, 33%, 92%), hsl(28, 11%, 21%));
+  --bg-subtle: light-dark(hsla(42, 42%, 98%, 0.68), hsla(30, 14%, 22%, 0.55));
+  --bg-ghost-hover: light-dark(hsla(26, 22%, 22%, 0.06), hsla(38, 24%, 86%, 0.08));
 
   /* Ink */
-  --ink-primary: hsl(24, 22%, 14%);
-  --ink-secondary: hsl(26, 14%, 34%);
-  --ink-muted: hsl(28, 12%, 48%);
-  --ink-inverse: hsl(42, 42%, 97%);
+  --ink-primary: light-dark(hsl(24, 22%, 14%), hsl(38, 26%, 90%));
+  --ink-secondary: light-dark(hsl(26, 14%, 34%), hsl(35, 15%, 72%));
+  --ink-muted: light-dark(hsl(28, 12%, 48%), hsl(32, 11%, 56%));
+  --ink-inverse: light-dark(hsl(42, 42%, 97%), hsl(26, 18%, 11%));
+
+  /* Primary Button & Toast */
+  --btn-primary-bg: light-dark(hsl(24, 22%, 14%), hsl(38, 38%, 82%));
+  --btn-primary-hover: light-dark(hsl(24, 24%, 23%), hsl(38, 44%, 89%));
+  --btn-primary-ink: light-dark(hsl(42, 42%, 97%), hsl(26, 20%, 11%));
+  --toast-bg: light-dark(hsl(24, 22%, 14%), hsl(38, 34%, 85%));
+  --toast-ink: light-dark(hsl(42, 42%, 97%), hsl(26, 20%, 11%));
 
   /* Borders & Rules */
-  --rule-hairline: hsla(26, 22%, 22%, 0.14);
-  --rule-strong: hsla(26, 24%, 22%, 0.28);
-  --rule-double: hsla(34, 42%, 38%, 0.35);
+  --rule-hairline: light-dark(hsla(26, 22%, 22%, 0.14), hsla(38, 22%, 82%, 0.12));
+  --rule-strong: light-dark(hsla(26, 24%, 22%, 0.28), hsla(38, 22%, 82%, 0.24));
+  --rule-double: light-dark(hsla(34, 42%, 38%, 0.35), hsla(36, 48%, 54%, 0.38));
+  --focus-ring: light-dark(hsla(34, 52%, 37%, 0.16), hsla(38, 60%, 58%, 0.24));
 
-  /* Semantic Accents */
-  --bronze: hsl(34, 52%, 37%);
-  --bronze-dark: hsl(32, 54%, 28%);
-  --bronze-soft: hsl(38, 48%, 90%);
+  /* Foreground Semantic Accents */
+  --bronze: light-dark(hsl(34, 52%, 37%), hsl(38, 60%, 62%));
+  --bronze-ink: light-dark(hsl(32, 54%, 28%), hsl(38, 68%, 74%));
+  --bronze-soft: light-dark(hsl(38, 48%, 90%), hsla(36, 52%, 44%, 0.22));
 
-  --sage: hsl(146, 36%, 28%);
-  --sage-soft: hsl(144, 34%, 91%);
-  --sage-border: hsla(146, 36%, 28%, 0.32);
+  --sage: light-dark(hsl(146, 36%, 28%), hsl(146, 46%, 62%));
+  --sage-soft: light-dark(hsl(144, 34%, 91%), hsla(146, 40%, 34%, 0.28));
+  --sage-tint: light-dark(hsla(144, 34%, 91%, 0.55), hsla(146, 38%, 32%, 0.16));
+  --sage-border: light-dark(hsla(146, 36%, 28%, 0.32), hsla(146, 44%, 52%, 0.36));
 
-  --crimson: hsl(6, 56%, 39%);
-  --crimson-soft: hsl(8, 52%, 93%);
-  --crimson-border: hsla(6, 56%, 39%, 0.32);
+  --crimson: light-dark(hsl(6, 56%, 39%), hsl(8, 72%, 68%));
+  --crimson-soft: light-dark(hsl(8, 52%, 93%), hsla(7, 56%, 40%, 0.26));
+  --crimson-tint: light-dark(hsla(8, 52%, 93%, 0.62), hsla(7, 52%, 38%, 0.16));
+  --crimson-border: light-dark(hsla(6, 56%, 39%, 0.32), hsla(8, 62%, 56%, 0.38));
 
-  --amber: hsl(36, 68%, 36%);
-  --amber-soft: hsl(40, 65%, 90%);
+  --amber: light-dark(hsl(36, 68%, 36%), hsl(38, 76%, 62%));
+  --amber-soft: light-dark(hsl(40, 65%, 90%), hsla(38, 64%, 42%, 0.22));
+  --amber-border: light-dark(hsla(36, 68%, 36%, 0.35), hsla(38, 68%, 54%, 0.40));
 
-  --slate: hsl(212, 22%, 34%);
-  --slate-soft: hsl(212, 26%, 92%);
+  --slate: light-dark(hsl(212, 22%, 34%), hsl(210, 42%, 72%));
+  --slate-soft: light-dark(hsl(212, 26%, 92%), hsla(210, 34%, 44%, 0.26));
+
+  --used-pill-bg: light-dark(hsla(26, 14%, 34%, 0.16), hsla(36, 16%, 72%, 0.14));
+
+  /* Solid Badge / Pip Fills */
+  --fill-bronze: light-dark(hsl(34, 52%, 37%), hsl(34, 54%, 40%));
+  --fill-bronze-hover: light-dark(hsl(32, 54%, 28%), hsl(34, 56%, 47%));
+  --fill-sage: light-dark(hsl(146, 36%, 28%), hsl(146, 38%, 32%));
+  --fill-crimson: light-dark(hsl(6, 56%, 39%), hsl(7, 54%, 42%));
+  --fill-slate: light-dark(hsl(212, 22%, 34%), hsl(210, 30%, 38%));
+  --fill-ink: hsl(42, 42%, 97%);
+
+  /* Grain & Shadows */
+  --grain-a: light-dark(hsla(30, 30%, 20%, 0.045), hsla(0, 0%, 0%, 0.24));
+  --grain-b: light-dark(hsla(42, 40%, 98%, 0.5), hsla(38, 28%, 85%, 0.045));
+  --shadow-color-shell: light-dark(hsla(24, 28%, 12%, 0.12), hsla(0, 0%, 0%, 0.55));
+  --shadow-color-sm: light-dark(hsla(24, 30%, 12%, 0.06), hsla(0, 0%, 0%, 0.32));
+  --shadow-color-md: light-dark(hsla(24, 30%, 12%, 0.05), hsla(0, 0%, 0%, 0.24));
+  --shadow-color-lift: light-dark(hsla(24, 30%, 12%, 0.10), hsla(0, 0%, 0%, 0.42));
+  --shadow-color-tab: light-dark(hsla(24, 25%, 12%, 0.10), hsla(0, 0%, 0%, 0.38));
+
+  --shadow-shell: 0 0 0 1px var(--rule-hairline), 0 12px 44px var(--shadow-color-shell);
+  --shadow-paper: 0 1px 2px var(--shadow-color-sm), 0 4px 15px var(--shadow-color-md);
+  --shadow-lift: 0 3px 10px var(--shadow-color-lift);
+  --shadow-tab: 0 1px 2px var(--shadow-color-tab);
 
   /* Typography */
   --font-display: 'Palatino Linotype', 'Book Antiqua', Palatino, 'Iowan Old Style', Georgia, serif;
@@ -51,11 +91,17 @@
   --radius-sm: 4px;
   --radius-md: 7px;
   --radius-lg: 10px;
-  --shadow-paper: 0 1px 2px hsla(24, 30%, 12%, 0.06), 0 4px 14px hsla(24, 30%, 12%, 0.05);
-  --shadow-lift: 0 2px 6px hsla(24, 30%, 12%, 0.10);
 
   /* Layout */
   --rail-width: 276px;
+}
+
+:root.theme-light {
+  color-scheme: light;
+}
+
+:root.theme-dark {
+  color-scheme: dark;
 }
 
 *,
@@ -86,8 +132,8 @@ body::before {
   z-index: 0;
   opacity: 0.35;
   background-image:
-    radial-gradient(hsla(30, 30%, 20%, 0.045) 1px, transparent 0),
-    radial-gradient(hsla(42, 40%, 98%, 0.5) 1px, transparent 0);
+    radial-gradient(var(--grain-a) 1px, transparent 0),
+    radial-gradient(var(--grain-b) 1px, transparent 0);
   background-size: 22px 22px, 17px 17px;
   background-position: 0 0, 9px 7px;
 }
@@ -102,7 +148,7 @@ body::before {
   max-width: 1480px;
   margin: 0 auto;
   background: var(--bg-paper);
-  box-shadow: 0 0 0 1px var(--rule-hairline), 0 12px 40px hsla(24, 28%, 12%, 0.12);
+  box-shadow: var(--shadow-shell);
 }
 
 /* ==========================================================================
@@ -123,13 +169,21 @@ body::before {
   border-bottom: 2px solid var(--rule-double);
 }
 
+.brand-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
 .brand-eyebrow {
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--bronze);
-  margin: 0 0 3px;
+  margin: 0;
 }
 
 .brand-title {
@@ -139,6 +193,29 @@ body::before {
   letter-spacing: 0.01em;
   line-height: 1.15;
   margin: 0;
+  color: var(--ink-primary);
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--rule-hairline);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--bg-vellum);
+  border-color: var(--rule-strong);
   color: var(--ink-primary);
 }
 
@@ -186,7 +263,7 @@ body::before {
 }
 
 .npc-item:hover {
-  background: hsla(42, 42%, 98%, 0.72);
+  background: var(--bg-subtle);
   border-color: var(--rule-hairline);
 }
 
@@ -344,7 +421,7 @@ body::before {
 .preset-status {
   font-size: 12px;
   color: var(--ink-secondary);
-  background: hsla(42, 42%, 98%, 0.65);
+  background: var(--bg-subtle);
   border: 1px solid var(--rule-hairline);
   border-radius: var(--radius-sm);
   padding: 8px 9px;
@@ -374,7 +451,7 @@ body::before {
 .preset-btn {
   width: 100%;
   text-align: left;
-  background: hsla(42, 42%, 98%, 0.6);
+  background: var(--bg-subtle);
   border: 1px solid var(--rule-hairline);
   border-radius: var(--radius-sm);
   padding: 6px 9px;
@@ -435,7 +512,7 @@ body::before {
 }
 
 .btn:hover:not(:disabled) {
-  background: hsl(40, 35%, 93%);
+  background: var(--bg-hover);
   border-color: var(--ink-secondary);
 }
 
@@ -449,25 +526,25 @@ body::before {
 }
 
 .btn-primary {
-  background: var(--ink-primary);
-  border-color: var(--ink-primary);
-  color: var(--ink-inverse);
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: hsl(24, 24%, 22%);
-  border-color: hsl(24, 24%, 22%);
+  background: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
 }
 
 .btn-accent {
-  background: var(--bronze);
-  border-color: var(--bronze);
-  color: var(--ink-inverse);
+  background: var(--fill-bronze);
+  border-color: var(--fill-bronze);
+  color: var(--fill-ink);
 }
 
 .btn-accent:hover:not(:disabled) {
-  background: var(--bronze-dark);
-  border-color: var(--bronze-dark);
+  background: var(--fill-bronze-hover);
+  border-color: var(--fill-bronze-hover);
 }
 
 .btn-danger {
@@ -488,7 +565,7 @@ body::before {
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background: hsla(26, 22%, 22%, 0.06);
+  background: var(--bg-ghost-hover);
   border-color: transparent;
   color: var(--ink-primary);
 }
@@ -524,7 +601,7 @@ textarea:focus,
 select:focus {
   outline: none;
   border-color: var(--bronze);
-  box-shadow: 0 0 0 3px hsla(34, 52%, 37%, 0.14);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 textarea {
@@ -628,7 +705,7 @@ textarea {
 .mode-btn.is-active {
   background: var(--bg-vellum);
   color: var(--ink-primary);
-  box-shadow: 0 1px 2px hsla(24, 25%, 12%, 0.10);
+  box-shadow: var(--shadow-tab);
 }
 
 /* Status Pill */
@@ -645,7 +722,7 @@ textarea {
 
 .status-badge.active {
   background: var(--bronze-soft);
-  color: var(--bronze-dark);
+  color: var(--bronze-ink);
 }
 
 .status-badge.won {
@@ -769,27 +846,27 @@ textarea {
 
 /* Interest fill states */
 .pip-btn.is-filled-interest {
-  background: var(--bronze);
-  border-color: var(--bronze-dark);
-  color: var(--ink-inverse);
+  background: var(--fill-bronze);
+  border-color: var(--fill-bronze);
+  color: var(--fill-ink);
 }
 
 .pip-btn.is-filled-interest.is-max {
-  background: var(--sage);
-  border-color: var(--sage);
+  background: var(--fill-sage);
+  border-color: var(--fill-sage);
 }
 
 .pip-btn.is-zero-active {
-  background: var(--crimson);
-  border-color: var(--crimson);
-  color: var(--ink-inverse);
+  background: var(--fill-crimson);
+  border-color: var(--fill-crimson);
+  color: var(--fill-ink);
 }
 
 /* Patience fill states */
 .pip-btn.is-filled-patience {
-  background: var(--slate);
-  border-color: var(--slate);
-  color: var(--ink-inverse);
+  background: var(--fill-slate);
+  border-color: var(--fill-slate);
+  color: var(--fill-ink);
 }
 
 .meter-subrow {
@@ -820,9 +897,9 @@ textarea {
 }
 
 .lang-pill.is-active {
-  background: var(--slate);
-  border-color: var(--slate);
-  color: var(--ink-inverse);
+  background: var(--fill-slate);
+  border-color: var(--fill-slate);
+  color: var(--fill-ink);
 }
 
 /* Active Offer Banner */
@@ -975,7 +1052,7 @@ textarea {
 
 .trait-select-btn:hover {
   border-color: var(--rule-strong);
-  background: hsl(40, 32%, 93%);
+  background: var(--bg-hover);
 }
 
 .trait-select-btn.is-selected {
@@ -985,7 +1062,7 @@ textarea {
 }
 
 .trait-select-btn.kind-motivation {
-  background: hsla(144, 34%, 91%, 0.55);
+  background: var(--sage-tint);
   border-color: var(--sage-border);
 }
 
@@ -1008,7 +1085,7 @@ textarea {
 }
 
 .trait-select-btn.kind-pitfall {
-  background: hsla(8, 52%, 93%, 0.65);
+  background: var(--crimson-tint);
   border-color: var(--crimson-border);
 }
 
@@ -1044,9 +1121,9 @@ textarea {
   border-radius: 3px;
 }
 
-.trait-pill.unused { background: var(--sage); color: var(--ink-inverse); }
-.trait-pill.used { background: hsla(26, 14%, 34%, 0.16); color: var(--ink-secondary); }
-.trait-pill.pitfall { background: var(--crimson); color: var(--ink-inverse); }
+.trait-pill.unused { background: var(--fill-sage); color: var(--fill-ink); }
+.trait-pill.used { background: var(--used-pill-bg); color: var(--ink-secondary); }
+.trait-pill.pitfall { background: var(--fill-crimson); color: var(--fill-ink); }
 .trait-pill.neutral { background: var(--bg-recessed); color: var(--ink-secondary); }
 
 .trait-note-preview {
@@ -1083,7 +1160,7 @@ textarea {
 .icon-toggle.is-on {
   background: var(--bronze-soft);
   border-color: var(--bronze);
-  color: var(--bronze-dark);
+  color: var(--bronze-ink);
 }
 
 /* Compact Neutral Chips */
@@ -1111,9 +1188,9 @@ textarea {
 }
 
 .neutral-chip.is-selected {
-  background: var(--ink-primary);
-  border-color: var(--ink-primary);
-  color: var(--ink-inverse);
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
 }
 
 /* ==========================================================================
@@ -1147,7 +1224,7 @@ textarea {
 }
 
 .test-instruction.is-motivation {
-  background: hsla(144, 34%, 91%, 0.55);
+  background: var(--sage-tint);
   border-color: var(--sage-border);
 }
 
@@ -1158,7 +1235,16 @@ textarea {
 
 .test-instruction.is-warning {
   background: var(--amber-soft);
-  border-color: hsla(36, 68%, 36%, 0.35);
+  border-color: var(--amber-border);
+}
+
+.test-instruction code,
+.welcome-empty code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--bg-recessed);
+  padding: 1px 5px;
+  border-radius: 3px;
 }
 
 .test-instruction strong {
@@ -1222,17 +1308,17 @@ textarea {
 
 .outcome-row:hover {
   border-color: var(--rule-strong);
-  background: hsl(40, 34%, 93%);
+  background: var(--bg-hover);
 }
 
 .outcome-row.is-good {
   border-color: var(--sage-border);
-  background: hsla(144, 34%, 91%, 0.4);
+  background: var(--sage-tint);
 }
 
 .outcome-row.is-bad {
   border-color: var(--crimson-border);
-  background: hsla(8, 52%, 93%, 0.45);
+  background: var(--crimson-tint);
 }
 
 .tier-badge {
@@ -1248,21 +1334,21 @@ textarea {
 }
 
 .tier-badge.t3 {
-  background: var(--sage);
-  border-color: var(--sage);
-  color: var(--ink-inverse);
+  background: var(--fill-sage);
+  border-color: var(--fill-sage);
+  color: var(--fill-ink);
 }
 
 .tier-badge.t2 {
-  background: var(--bronze);
-  border-color: var(--bronze);
-  color: var(--ink-inverse);
+  background: var(--fill-bronze);
+  border-color: var(--fill-bronze);
+  color: var(--fill-ink);
 }
 
 .tier-badge.t1 {
-  background: var(--crimson);
-  border-color: var(--crimson);
-  color: var(--ink-inverse);
+  background: var(--fill-crimson);
+  border-color: var(--fill-crimson);
+  color: var(--fill-ink);
 }
 
 .outcome-desc {
@@ -1306,7 +1392,7 @@ textarea {
 
 .ended-notice {
   background: var(--amber-soft);
-  border: 1px solid hsla(36, 68%, 36%, 0.35);
+  border: 1px solid var(--amber-border);
   border-radius: var(--radius-md);
   padding: 10px 13px;
   font-size: 13px;
@@ -1446,7 +1532,7 @@ textarea {
 .attitude-btn.is-match {
   background: var(--bronze-soft);
   border-color: var(--bronze);
-  color: var(--bronze-dark);
+  color: var(--bronze-ink);
 }
 
 /* 12-Concept Setup Matrix */
@@ -1468,12 +1554,12 @@ textarea {
 }
 
 .matrix-card.is-motivation {
-  background: hsla(144, 34%, 91%, 0.55);
+  background: var(--sage-tint);
   border-color: var(--sage-border);
 }
 
 .matrix-card.is-pitfall {
-  background: hsla(8, 52%, 93%, 0.6);
+  background: var(--crimson-tint);
   border-color: var(--crimson-border);
 }
 
@@ -1523,13 +1609,13 @@ textarea {
 }
 
 .role-opt.is-mot.is-active {
-  background: var(--sage);
-  color: var(--ink-inverse);
+  background: var(--fill-sage);
+  color: var(--fill-ink);
 }
 
 .role-opt.is-pit.is-active {
-  background: var(--crimson);
-  color: var(--ink-inverse);
+  background: var(--fill-crimson);
+  color: var(--fill-ink);
 }
 
 .matrix-note-input {
@@ -1611,8 +1697,8 @@ textarea {
   bottom: 20px;
   right: 24px;
   z-index: 50;
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
+  background: var(--toast-bg);
+  color: var(--toast-ink);
   font-size: 13px;
   font-weight: 600;
   padding: 10px 16px;

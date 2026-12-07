@@ -6,13 +6,22 @@
   <title>Negotiation Ledger — Draw Steel Director Tool</title>
   <meta name="description" content="Local-only Director tool to create, save, and run Draw Steel RPG negotiations with live Interest, Patience, Motivations, Pitfalls, and outcome previews.">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      var t = localStorage.getItem("draw-steel-negotiation-theme");
+      if (t === "dark" || t === "light") document.documentElement.classList.add("theme-" + t);
+    } catch (e) {}
+  </script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" aria-label="Saved negotiations">
       <header class="brand">
-        <p class="brand-eyebrow">Draw Steel Director Tool</p>
+        <div class="brand-top">
+          <p class="brand-eyebrow">Draw Steel Director Tool</p>
+          <button type="button" id="btn-theme-toggle" class="theme-toggle-btn" title="Switch light / dark theme" aria-label="Switch light / dark theme">◐ Theme</button>
+        </div>
         <h1 class="brand-title">Negotiation Ledger</h1>
       </header>
 
